@@ -219,6 +219,7 @@ export type Database = {
           image_url: string | null
           is_active: boolean
           meta: string | null
+          position: number
           title: string
           updated_at: string
         }
@@ -233,6 +234,7 @@ export type Database = {
           image_url?: string | null
           is_active?: boolean
           meta?: string | null
+          position?: number
           title: string
           updated_at?: string
         }
@@ -246,6 +248,7 @@ export type Database = {
           image_url?: string | null
           is_active?: boolean
           meta?: string | null
+          position?: number
           title?: string
           updated_at?: string
         }
