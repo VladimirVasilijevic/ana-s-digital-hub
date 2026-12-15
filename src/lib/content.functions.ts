@@ -38,8 +38,8 @@ export const getGlobalContent = createServerFn({ method: "GET" }).handler(async 
 export const getHomeContent = createServerFn({ method: "GET" }).handler(async () => {
   const supabase = publicClient();
   const [products, bundles, freeResources, webinar, media, consultation, testimonials] = await Promise.all([
-    supabase.from("products").select("*").eq("is_active", true).order("created_at", { ascending: false }),
-    supabase.from("bundles").select("*").eq("is_active", true).order("created_at", { ascending: false }),
+    supabase.from("products").select("*").eq("is_active", true).order("position", { ascending: true }).order("created_at", { ascending: false }),
+    supabase.from("bundles").select("*").eq("is_active", true).order("position", { ascending: true }).order("created_at", { ascending: false }),
     supabase.from("free_resources").select("*").eq("is_active", true).order("created_at", { ascending: false }),
     supabase
       .from("webinars")

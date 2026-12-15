@@ -74,6 +74,7 @@ export type Database = {
           includes: string[]
           is_active: boolean
           learn: string[]
+          position: number
           price_amount: number | null
           price_currency: string
           purchase_instructions: string
@@ -92,6 +93,7 @@ export type Database = {
           includes?: string[]
           is_active?: boolean
           learn?: string[]
+          position?: number
           price_amount?: number | null
           price_currency?: string
           purchase_instructions?: string
@@ -109,6 +111,7 @@ export type Database = {
           includes?: string[]
           is_active?: boolean
           learn?: string[]
+          position?: number
           price_amount?: number | null
           price_currency?: string
           purchase_instructions?: string
@@ -322,6 +325,7 @@ export type Database = {
           includes: string[]
           is_active: boolean
           learn: string[]
+          position: number
           price_amount: number | null
           price_currency: string
           purchase_instructions: string
@@ -339,6 +343,7 @@ export type Database = {
           includes?: string[]
           is_active?: boolean
           learn?: string[]
+          position?: number
           price_amount?: number | null
           price_currency?: string
           purchase_instructions?: string
@@ -355,6 +360,7 @@ export type Database = {
           includes?: string[]
           is_active?: boolean
           learn?: string[]
+          position?: number
           price_amount?: number | null
           price_currency?: string
           purchase_instructions?: string

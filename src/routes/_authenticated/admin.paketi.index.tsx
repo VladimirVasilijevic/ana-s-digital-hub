@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { AdminPage, Card, EmptyState, RowActions } from "@/components/admin/AdminUI";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { listBundles, setBundleActive, deleteBundle } from "@/services/bundles";
+import { listBundles, setBundleActive, deleteBundle, moveBundle } from "@/services/bundles";
 import { formatPrice } from "@/lib/format";
 import { mediaUrl } from "@/lib/media-url";
 
@@ -27,6 +27,12 @@ function BundlesList() {
       toast.success("Sačuvano ✓");
       invalidate();
     },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const move = useMutation({
+    mutationFn: ({ index, dir }: { index: number; dir: -1 | 1 }) => moveBundle(bundles ?? [], index, dir),
+    onSuccess: invalidate,
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -55,7 +61,7 @@ function BundlesList() {
         <EmptyState text="Još nema paketa." />
       ) : (
         <ul className="space-y-3">
-          {bundles.map((bundle) => (
+          {bundles.map((bundle, index) => (
             <li key={bundle.id}>
               <Card>
                 <div className="flex gap-4">
@@ -80,6 +86,8 @@ function BundlesList() {
                   </div>
                 </div>
                 <RowActions>
+                  <Button variant="quiet" size="sm" className="mt-3" aria-label="Pomeri gore" disabled={index === 0 || move.isPending} onClick={() => move.mutate({ index, dir: -1 })}>↑</Button>
+                  <Button variant="quiet" size="sm" className="mt-3" aria-label="Pomeri dole" disabled={index === bundles.length - 1 || move.isPending} onClick={() => move.mutate({ index, dir: 1 })}>↓</Button>
                   <div className="mt-3 flex items-center gap-2">
                     <Switch
                       checked={bundle.is_active}

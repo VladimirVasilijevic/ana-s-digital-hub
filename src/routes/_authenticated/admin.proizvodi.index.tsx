@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { AdminPage, Card, EmptyState, RowActions } from "@/components/admin/AdminUI";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { listProducts, setProductActive, deleteProduct } from "@/services/products";
+import { listProducts, setProductActive, deleteProduct, moveProduct } from "@/services/products";
 import { formatPrice } from "@/lib/format";
 import { mediaUrl } from "@/lib/media-url";
 
@@ -27,6 +27,12 @@ function ProductsList() {
       toast.success("Sačuvano ✓");
       invalidate();
     },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const move = useMutation({
+    mutationFn: ({ index, dir }: { index: number; dir: -1 | 1 }) => moveProduct(products ?? [], index, dir),
+    onSuccess: invalidate,
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -55,7 +61,7 @@ function ProductsList() {
         <EmptyState text="Još nema proizvoda." />
       ) : (
         <ul className="space-y-3">
-          {products.map((product) => (
+          {products.map((product, index) => (
             <li key={product.id}>
               <Card>
                 <div className="flex gap-4">
@@ -80,6 +86,8 @@ function ProductsList() {
                   </div>
                 </div>
                 <RowActions>
+                  <Button variant="quiet" size="sm" className="mt-3" aria-label="Pomeri gore" disabled={index === 0 || move.isPending} onClick={() => move.mutate({ index, dir: -1 })}>↑</Button>
+                  <Button variant="quiet" size="sm" className="mt-3" aria-label="Pomeri dole" disabled={index === products.length - 1 || move.isPending} onClick={() => move.mutate({ index, dir: 1 })}>↓</Button>
                   <div className="mt-3 flex items-center gap-2">
                     <Switch
                       checked={product.is_active}
