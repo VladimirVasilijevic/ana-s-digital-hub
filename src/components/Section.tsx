@@ -5,6 +5,7 @@ export function Section({
   id,
   title,
   subtitle,
+  action,
   children,
   className,
   tone = "default",
@@ -12,6 +13,7 @@ export function Section({
   id?: string;
   title?: string;
   subtitle?: string;
+  action?: ReactNode;
   children: ReactNode;
   className?: string;
   tone?: "default" | "muted";
@@ -19,11 +21,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn(
-        "scroll-mt-8 px-5 py-14 sm:py-16",
-        tone === "muted" && "bg-muted",
-        className,
-      )}
+      className={cn("scroll-mt-8 px-5 py-14 sm:py-16", tone === "muted" && "bg-muted", className)}
     >
       <div className="mx-auto w-full max-w-5xl">
         {title ? (
@@ -35,6 +33,7 @@ export function Section({
           </header>
         ) : null}
         {children}
+        {action ? <div className="mt-4 flex justify-end">{action}</div> : null}
       </div>
     </section>
   );

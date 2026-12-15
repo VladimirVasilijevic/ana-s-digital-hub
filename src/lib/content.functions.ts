@@ -1,10 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { CONTENT_UNAVAILABLE, readPublicResult } from "./public-content-result";
 
 function publicClient() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const url = process.env["SUPABASE_URL"];
+  if (!key || !url) {
+    console.error("[public-content:configuration] Missing Supabase URL or publishable key");
+    throw new Error(CONTENT_UNAVAILABLE);
+  }
+  return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
       fetch: (input, init) => {
@@ -29,43 +35,67 @@ export const getGlobalContent = createServerFn({ method: "GET" }).handler(async 
   ]);
 
   const texts: Record<string, string> = {};
-  for (const row of site.data ?? []) texts[row.key] = row.value;
+  for (const row of readPublicResult("site_content", site) ?? []) texts[row.key] = row.value;
 
-  return { texts, contact: contact.data ?? null, payment: payment.data ?? null };
+  return {
+    texts,
+    contact: readPublicResult("contact_settings", contact) ?? null,
+    payment: readPublicResult("payment_settings", payment) ?? null,
+  };
 });
 
 /** Everything the homepage renders. */
 export const getHomeContent = createServerFn({ method: "GET" }).handler(async () => {
   const supabase = publicClient();
-  const [products, bundles, freeResources, webinar, media, consultation, testimonials] = await Promise.all([
-    supabase.from("products").select("*").eq("is_active", true).order("position", { ascending: true }).order("created_at", { ascending: false }),
-    supabase.from("bundles").select("*").eq("is_active", true).order("position", { ascending: true }).order("created_at", { ascending: false }),
-    supabase.from("free_resources").select("*").eq("is_active", true).order("position", { ascending: true }).order("created_at", { ascending: false }),
-    supabase
-      .from("webinars")
-      .select("*")
-      .eq("is_active", true)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle(),
-    supabase.from("media_appearances").select("*").eq("is_active", true).order("created_at", { ascending: false }),
-    supabase.rpc("get_public_consultation").maybeSingle(),
-    supabase
-      .from("testimonials")
-      .select("id, quote, author")
-      .eq("is_active", true)
-      .order("position", { ascending: true })
-      .order("created_at", { ascending: false }),
-  ]);
+  const [products, bundles, freeResources, webinar, media, consultation, testimonials] =
+    await Promise.all([
+      supabase
+        .from("products")
+        .select("*")
+        .eq("is_active", true)
+        .order("position", { ascending: true })
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("bundles")
+        .select("*")
+        .eq("is_active", true)
+        .order("position", { ascending: true })
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("free_resources")
+        .select("*")
+        .eq("is_active", true)
+        .order("position", { ascending: true })
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("webinars")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      supabase
+        .from("media_appearances")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: false }),
+      supabase.rpc("get_public_consultation").maybeSingle(),
+      supabase
+        .from("testimonials")
+        .select("id, quote, author")
+        .eq("is_active", true)
+        .order("position", { ascending: true })
+        .order("created_at", { ascending: false }),
+    ]);
 
   return {
-    products: products.data ?? [],
-    bundles: bundles.data ?? [],
-    freeResources: freeResources.data ?? [],
-    webinar: webinar.data ?? null,
-    media: media.data ?? [],
-    consultation: consultation.data ?? null,
-    testimonials: testimonials.data ?? [],
+    products: readPublicResult("products", products) ?? [],
+    bundles: readPublicResult("bundles", bundles) ?? [],
+    freeResources: readPublicResult("free_resources", freeResources) ?? [],
+    webinar: readPublicResult("webinars", webinar) ?? null,
+    media: readPublicResult("media_appearances", media) ?? [],
+    consultation: readPublicResult("consultation", consultation) ?? null,
+    testimonials: readPublicResult("testimonials", testimonials) ?? [],
   };
 });
 
@@ -73,47 +103,50 @@ export const getProductBySlug = createServerFn({ method: "GET" })
   .inputValidator((input: { slug: string }) => input)
   .handler(async ({ data }) => {
     const supabase = publicClient();
-    const { data: product } = await supabase
+    const result = await supabase
       .from("products")
       .select("*")
       .eq("slug", data.slug)
       .eq("is_active", true)
       .maybeSingle();
-    return product ?? null;
+    return readPublicResult("product", result) ?? null;
   });
 
 export const getBundleBySlug = createServerFn({ method: "GET" })
   .inputValidator((input: { slug: string }) => input)
   .handler(async ({ data }) => {
     const supabase = publicClient();
-    const { data: bundle } = await supabase
+    const result = await supabase
       .from("bundles")
       .select("*")
       .eq("slug", data.slug)
       .eq("is_active", true)
       .maybeSingle();
+    const bundle = readPublicResult("bundle", result);
     if (!bundle) return null;
 
-    const { data: links } = await supabase
+    const linkResult = await supabase
       .from("bundle_products")
       .select("position, products(*)")
       .eq("bundle_id", bundle.id)
       .order("position", { ascending: true });
 
-    const products = (links ?? [])
+    const products = (readPublicResult("bundle_products", linkResult) ?? [])
       .map((link) => link.products)
       .filter((p): p is NonNullable<typeof p> => Boolean(p) && p!.is_active);
 
     let consultation = null;
     if (bundle.include_consultation) {
-      const { data } = await supabase.rpc("get_public_consultation", { only_active: true }).maybeSingle();
-      consultation = data ?? null;
+      const result = await supabase
+        .rpc("get_public_consultation", { only_active: true })
+        .maybeSingle();
+      consultation = readPublicResult("bundle_consultation", result) ?? null;
     }
 
     return { bundle, products, consultation };
   });
 
 export const getConsultation = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await publicClient().rpc("get_public_consultation").maybeSingle();
-  return data ?? null;
+  const result = await publicClient().rpc("get_public_consultation").maybeSingle();
+  return readPublicResult("consultation", result) ?? null;
 });

@@ -1,3 +1,4 @@
+import { ContentError } from "@/components/ContentError";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ContactLinks } from "@/components/ContactLinks";
@@ -68,13 +69,7 @@ export const Route = createFileRoute("/prirucnik/$slug")({
       </Button>
     </main>
   ),
-  errorComponent: () => (
-    <main className="mx-auto w-full max-w-2xl px-5 py-16 text-center">
-      <p className="text-[15px] text-muted-foreground">
-        Sadržaj trenutno nije dostupan. Pokušaj ponovo za koji trenutak.
-      </p>
-    </main>
-  ),
+  errorComponent: ContentError,
 });
 
 function ProductPage() {

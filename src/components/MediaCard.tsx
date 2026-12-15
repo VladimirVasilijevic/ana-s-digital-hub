@@ -15,7 +15,8 @@ export function MediaCard({ item }: { item: MediaAppearance }) {
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="fade-up group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-shadow duration-200 hover:shadow-lg"
+      aria-label={`Pogledaj: ${item.title}`}
+      className="fade-up group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-soft transition-shadow duration-200 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:rounded-2xl"
     >
       <div className="relative">
         {image ? (
@@ -31,21 +32,24 @@ export function MediaCard({ item }: { item: MediaAppearance }) {
           <div className="aspect-video w-full bg-secondary" />
         )}
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-11 w-16 items-center justify-center rounded-xl bg-card/90 shadow-soft transition-transform duration-200 group-hover:scale-105">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-primary" aria-hidden="true">
+          <span className="flex h-7 w-10 items-center justify-center rounded-lg bg-card/90 shadow-soft transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-16 sm:rounded-xl">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4 fill-primary sm:h-5 sm:w-5"
+              aria-hidden="true"
+            >
               <path d="M8 5v14l11-7z" />
             </svg>
           </span>
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-2 [overflow-wrap:anywhere] sm:gap-3 sm:p-4 lg:p-5">
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground sm:text-xs">
           Video{item.source ? ` · ${item.source}` : ""}
         </p>
-        <h3 className="text-base leading-snug group-hover:text-primary">{item.title}</h3>
-        {item.description ? (
-          <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-        ) : null}
+        <h3 className="text-sm leading-snug group-hover:text-primary sm:text-lg lg:text-xl">
+          {item.title}
+        </h3>
       </div>
     </a>
   );

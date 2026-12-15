@@ -1,3 +1,4 @@
+import { ContentError } from "@/components/ContentError";
 import { createFileRoute } from "@tanstack/react-router";
 import productGranice from "@/assets/product-granice.jpg";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import { mediaUrl } from "@/lib/media-url";
 import { text, useGlobalContent } from "@/lib/site-data";
 
 export const Route = createFileRoute("/saradnja-vrtici")({
+  errorComponent: ContentError,
   head: () => ({
     meta: [
       { title: "Saradnja sa vrtićima | Ana Vaspitač" },
@@ -94,16 +96,20 @@ function SaradnjaVrticiPage() {
               </p>
               <p>Iskustvo sam sticala kroz rad u privatnom, državnom i međunarodnom sistemu.</p>
               <p>
-                Kroz projekat Ana Vaspitač svoje iskustvo pretvaram u praktične priručnike
-                namenjene roditeljima dece ranog i predškolskog uzrasta.
+                Kroz projekat Ana Vaspitač svoje iskustvo pretvaram u praktične priručnike namenjene
+                roditeljima dece ranog i predškolskog uzrasta.
               </p>
             </div>
             <blockquote className="mt-5 rounded-2xl border border-border bg-card p-5 shadow-soft">
-              <p className="font-semibold">Ideja nije da roditeljima dam još jedan tekst koji će pročitati.</p>
+              <p className="font-semibold">
+                Ideja nije da roditeljima dam još jedan tekst koji će pročitati.
+              </p>
               <p className="mt-2 text-[15px] text-muted-foreground">
                 Ideja je da dobiju konkretan odgovor na pitanje:
               </p>
-              <p className="mt-2 text-lg font-semibold text-primary">„Dobro, a šta sada da uradim?“</p>
+              <p className="mt-2 text-lg font-semibold text-primary">
+                „Dobro, a šta sada da uradim?“
+              </p>
             </blockquote>
           </div>
         </div>
@@ -207,12 +213,17 @@ function SaradnjaVrticiPage() {
               ],
             },
           ].map((group) => (
-            <div key={group.title} className="rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-6">
+            <div
+              key={group.title}
+              className="rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-6"
+            >
               <h3 className="text-lg font-semibold">{group.title}</h3>
               <ul className="mt-4 space-y-3">
                 {group.items.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[15px] leading-snug">
-                    <span aria-hidden="true" className="font-bold text-primary">✓</span>
+                    <span aria-hidden="true" className="font-bold text-primary">
+                      ✓
+                    </span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -243,21 +254,32 @@ function SaradnjaVrticiPage() {
               text: "Ana priprema i dostavlja digitalni priručnik roditeljima.",
             },
           ].map((step, i) => (
-            <li key={step.title} className="relative flex gap-4 pb-7 last:pb-0 sm:p-4 lg:block lg:pb-4">
+            <li
+              key={step.title}
+              className="relative flex gap-4 pb-7 last:pb-0 sm:p-4 lg:block lg:pb-4"
+            >
               <div className="relative flex shrink-0 flex-col items-center lg:block">
                 <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-primary bg-background text-sm font-bold text-primary">
                   {i + 1}
                 </span>
                 {i < 3 ? (
-                  <span aria-hidden="true" className="absolute top-9 h-[calc(100%+0.25rem)] w-px bg-border sm:hidden" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-9 h-[calc(100%+0.25rem)] w-px bg-border sm:hidden"
+                  />
                 ) : null}
               </div>
               <div className="min-w-0 lg:mt-4">
                 <h3 className="font-semibold">{step.title}</h3>
-                <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{step.text}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
+                  {step.text}
+                </p>
               </div>
               {i < 3 ? (
-                <span aria-hidden="true" className="absolute left-[calc(50%+1.25rem)] right-[-1.25rem] top-8 hidden h-px bg-border lg:block" />
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[calc(50%+1.25rem)] right-[-1.25rem] top-8 hidden h-px bg-border lg:block"
+                />
               ) : null}
             </li>
           ))}
@@ -291,19 +313,13 @@ function SaradnjaVrticiPage() {
       {/* 9. KONKRETAN PRIMER */}
       <Section title="Kako to izgleda na konkretnom primeru?">
         <ul className="grid gap-4 sm:grid-cols-3">
-          {[
-            { parents: 20 },
-            { parents: 50 },
-            { parents: 100 },
-          ].map(({ parents }) => (
+          {[{ parents: 20 }, { parents: 50 }, { parents: 100 }].map(({ parents }) => (
             <li
               key={parents}
               className="rounded-2xl border border-border bg-card p-5 text-center shadow-soft"
             >
               <p className="text-lg font-semibold">{parents} roditelja</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {parents} × 400 RSD
-              </p>
+              <p className="mt-2 text-sm text-muted-foreground">{parents} × 400 RSD</p>
               <p className="mt-2 font-semibold text-primary">
                 = {(parents * 400).toLocaleString("sr-RS")} RSD mesečno za vrtić
               </p>
@@ -359,7 +375,11 @@ function SaradnjaVrticiPage() {
 
       {/* 12. FAQ */}
       <Section tone="muted" title="Najčešća pitanja">
-        <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card px-5 shadow-soft">
+        <Accordion
+          type="single"
+          collapsible
+          className="rounded-2xl border border-border bg-card px-5 shadow-soft"
+        >
           {[
             {
               q: "Da li vrtić mora da kreira bilo kakav sadržaj?",
@@ -386,7 +406,11 @@ function SaradnjaVrticiPage() {
               a: "Pošaljite upit ili zakažite kratak razgovor sa Anom kako bismo prošli kroz model i dogovorili sledeće korake.",
             },
           ].map((item, i) => (
-            <AccordionItem key={item.q} value={`faq-${i}`} className="border-border last:border-b-0">
+            <AccordionItem
+              key={item.q}
+              value={`faq-${i}`}
+              className="border-border last:border-b-0"
+            >
               <AccordionTrigger className="text-[15px] font-semibold hover:no-underline">
                 {item.q}
               </AccordionTrigger>
@@ -425,14 +449,20 @@ function SaradnjaVrticiPage() {
             <p>ana-vaspitac.com</p>
             <p>
               Email:{" "}
-              <a href={`mailto:${email}`} className="font-medium text-primary underline-offset-4 hover:underline">
+              <a
+                href={`mailto:${email}`}
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
                 {email}
               </a>
             </p>
             {phone ? (
               <p>
                 Telefon:{" "}
-                <a href={phoneHref} className="font-medium text-primary underline-offset-4 hover:underline">
+                <a
+                  href={phoneHref}
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
                   {phone}
                 </a>
               </p>

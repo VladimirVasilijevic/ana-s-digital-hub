@@ -17,6 +17,11 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/paketi", changefreq: "weekly", priority: "0.8" },
+          { path: "/proizvodi", changefreq: "weekly", priority: "0.8" },
+          { path: "/besplatno", changefreq: "weekly", priority: "0.8" },
+          { path: "/iskustva", changefreq: "weekly", priority: "0.8" },
+          { path: "/mediji", changefreq: "weekly", priority: "0.8" },
           { path: "/konsultacije", changefreq: "monthly", priority: "0.8" },
           { path: "/saradnja-vrtici", changefreq: "monthly", priority: "0.7" },
           { path: "/politika-privatnosti", changefreq: "yearly", priority: "0.3" },
@@ -40,7 +45,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           });
           const { data } = await supabase.from("products").select("slug").eq("is_active", true);
           for (const row of data ?? []) {
-            entries.push({ path: `/prirucnik/${row.slug}`, changefreq: "monthly", priority: "0.9" });
+            entries.push({
+              path: `/prirucnik/${row.slug}`,
+              changefreq: "monthly",
+              priority: "0.9",
+            });
           }
           const { data: bundles } = await supabase
             .from("bundles")

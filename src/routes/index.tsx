@@ -1,7 +1,9 @@
+import { ContentError } from "@/components/ContentError";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/Section";
+import { CardSlider } from "@/components/CardSlider";
 import { ProductCard } from "@/components/ProductCard";
 import { BundleCard } from "@/components/BundleCard";
 import { ResourceCard } from "@/components/ResourceCard";
@@ -15,6 +17,7 @@ import { text, useGlobalContent } from "@/lib/site-data";
 import { mediaUrl } from "@/lib/media-url";
 
 export const Route = createFileRoute("/")({
+  errorComponent: ContentError,
   loader: () => getHomeContent(),
   head: () => ({
     meta: [
@@ -55,9 +58,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { products, bundles, freeResources, media, consultation, testimonials } = Route.useLoaderData();
+  const { products, bundles, freeResources, media, consultation, testimonials } =
+    Route.useLoaderData();
   const { texts, contact } = useGlobalContent();
-
 
   return (
     <main>
@@ -65,7 +68,13 @@ function Home() {
       <section className="px-5 pb-12 pt-8 sm:pt-12">
         <div className="mx-auto grid w-full max-w-5xl items-center gap-8 md:grid-cols-2">
           <div className="fade-up flex flex-col items-center text-center md:items-start md:text-left">
-            <img src={logo} alt="Ručni rad — vaspitačica Ana, logo" width={96} height={96} className="h-16 w-16" />
+            <img
+              src={logo}
+              alt="Ručni rad — vaspitačica Ana, logo"
+              width={96}
+              height={96}
+              className="h-16 w-16"
+            />
             <h1 className="mt-4 text-3xl leading-tight sm:text-4xl">
               {text(texts, "hero.title", "Dobro došli u Montessori svet")}
             </h1>
@@ -151,6 +160,18 @@ function Home() {
       {bundles.length > 0 ? (
         <Section
           id="paketi"
+          action={
+            <Button
+              asChild
+              variant="hero"
+              size="touch"
+              className="min-h-8 whitespace-normal rounded-lg px-5 py-1 text-center text-[10px] leading-snug sm:min-h-12 sm:rounded-xl sm:px-8 sm:py-3 sm:text-sm lg:text-[15px]"
+            >
+              <Link to="/paketi" aria-label="Vidi sve: Paketi">
+                Vidi sve →
+              </Link>
+            </Button>
+          }
           title={text(texts, "bundles.title", "Paketi")}
           subtitle={text(
             texts,
@@ -158,17 +179,29 @@ function Home() {
             "Više materijala na jednom mestu, po povoljnijoj ceni.",
           )}
         >
-          <div className="grid gap-5 sm:grid-cols-2">
+          <CardSlider label={text(texts, "bundles.title", "Paketi")}>
             {bundles.map((bundle) => (
               <BundleCard key={bundle.slug} bundle={bundle} />
             ))}
-          </div>
+          </CardSlider>
         </Section>
       ) : null}
 
       {/* PRODUCTS & SERVICES */}
       <Section
         id="ponuda"
+        action={
+          <Button
+            asChild
+            variant="hero"
+            size="touch"
+            className="min-h-8 whitespace-normal rounded-lg px-5 py-1 text-center text-[10px] leading-snug sm:min-h-12 sm:rounded-xl sm:px-8 sm:py-3 sm:text-sm lg:text-[15px]"
+          >
+            <Link to="/proizvodi" aria-label="Vidi sve: Kako mogu da ti pomognem?">
+              Vidi sve →
+            </Link>
+          </Button>
+        }
         title={text(texts, "products.title", "Kako mogu da ti pomognem?")}
         subtitle={text(
           texts,
@@ -176,11 +209,11 @@ function Home() {
           "Praktični materijali i podrška za svakodnevne roditeljske situacije.",
         )}
       >
-        <div className="grid gap-5 sm:grid-cols-2">
+        <CardSlider label={text(texts, "products.title", "Kako mogu da ti pomognem?")}>
           {products.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
-        </div>
+        </CardSlider>
       </Section>
 
       {/* CONSULTATIONS */}
@@ -189,13 +222,14 @@ function Home() {
         tone="muted"
         title={text(texts, "consultations.title", "💬 Individualne konsultacije")}
         subtitle={
-          consultation?.short_description ?? "Razgovor jedan na jedan o konkretnoj situaciji sa tvojim detetom."
+          consultation?.short_description ??
+          "Razgovor jedan na jedan o konkretnoj situaciji sa tvojim detetom."
         }
       >
         <div className="rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-6">
           <p className="text-[15px] leading-relaxed text-muted-foreground">
-            Zajedno pravimo plan koji možeš da primeniš odmah. Na stranici konsultacija su svi detalji: kako izgleda
-            razgovor, cena, prijava preko forme i podaci za uplatu.
+            Zajedno pravimo plan koji možeš da primeniš odmah. Na stranici konsultacija su svi
+            detalji: kako izgleda razgovor, cena, prijava preko forme i podaci za uplatu.
           </p>
           <Button asChild variant="hero" size="touch" className="mt-4 w-full sm:w-auto">
             <Link to="/konsultacije">Saznaj više →</Link>
@@ -224,48 +258,88 @@ function Home() {
       {/* FREE RESOURCES */}
       <Section
         id="besplatno"
+        action={
+          <Button
+            asChild
+            variant="hero"
+            size="touch"
+            className="min-h-8 whitespace-normal rounded-lg px-5 py-1 text-center text-[10px] leading-snug sm:min-h-12 sm:rounded-xl sm:px-8 sm:py-3 sm:text-sm lg:text-[15px]"
+          >
+            <Link to="/besplatno" aria-label="Vidi sve: Besplatno za vas 🎁">
+              Vidi sve →
+            </Link>
+          </Button>
+        }
         title={text(texts, "free.title", "Besplatno za vas 🎁")}
-        subtitle={text(texts, "free.subtitle", "Materijali koje možeš odmah da preuzmeš i primeniš.")}
+        subtitle={text(
+          texts,
+          "free.subtitle",
+          "Materijali koje možeš odmah da preuzmeš i primeniš.",
+        )}
       >
-        <div className="grid gap-5 sm:grid-cols-2">
+        <CardSlider label={text(texts, "free.title", "Besplatno za vas 🎁")}>
           {freeResources.map((resource) => (
             <ResourceCard key={resource.id} resource={resource} />
           ))}
-        </div>
+        </CardSlider>
       </Section>
 
       {/* TESTIMONIALS (replaces the hidden webinar section) */}
       {testimonials.length > 0 ? (
         <Section
           id="iskustva"
+          action={
+            <Button
+              asChild
+              variant="hero"
+              size="touch"
+              className="min-h-8 whitespace-normal rounded-lg px-5 py-1 text-center text-[10px] leading-snug sm:min-h-12 sm:rounded-xl sm:px-8 sm:py-3 sm:text-sm lg:text-[15px]"
+            >
+              <Link to="/iskustva" aria-label="Vidi sve: Iskustva roditelja">
+                Vidi sve →
+              </Link>
+            </Button>
+          }
           tone="muted"
           title={text(texts, "testimonials.title", "Iskustva roditelja")}
-          subtitle={text(texts, "testimonials.subtitle", "Šta kažu roditelji koji koriste materijale.")}
+          subtitle={text(
+            texts,
+            "testimonials.subtitle",
+            "Šta kažu roditelji koji koriste materijale.",
+          )}
         >
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <CardSlider label={text(texts, "testimonials.title", "Iskustva roditelja")}>
             {testimonials.map((t) => (
-              <li key={t.id} className="h-full">
-                <TestimonialCard quote={t.quote} author={t.author} />
-              </li>
+              <TestimonialCard key={t.id} quote={t.quote} author={t.author} />
             ))}
-          </ul>
+          </CardSlider>
         </Section>
       ) : null}
 
       {/* MEDIA / TRUST */}
       <Section
         id="mediji"
+        action={
+          <Button
+            asChild
+            variant="hero"
+            size="touch"
+            className="min-h-8 whitespace-normal rounded-lg px-5 py-1 text-center text-[10px] leading-snug sm:min-h-12 sm:rounded-xl sm:px-8 sm:py-3 sm:text-sm lg:text-[15px]"
+          >
+            <Link to="/mediji" aria-label="Vidi sve: Gde ste me mogli videti?">
+              Vidi sve →
+            </Link>
+          </Button>
+        }
         title={text(texts, "media.title", "Gde ste me mogli videti?")}
         subtitle={text(texts, "media.subtitle", "Gostovanja i razgovori — klik otvara video.")}
       >
         {media.length > 0 ? (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <CardSlider label={text(texts, "media.title", "Gde ste me mogli videti?")}>
             {media.map((item) => (
-              <li key={item.id} className="h-full">
-                <MediaCard item={item} />
-              </li>
+              <MediaCard key={item.id} item={item} />
             ))}
-          </ul>
+          </CardSlider>
         ) : (
           <p className="rounded-xl border border-dashed border-border bg-card p-5 text-[15px] text-muted-foreground">
             Uskoro — gostovanja, podkasti i tekstovi biće dodati ovde.
@@ -274,7 +348,11 @@ function Home() {
       </Section>
 
       {/* CONTACT & SOCIAL */}
-      <Section id="kontakt" tone="muted" title={text(texts, "contact.title", "Pratimo se i tamo 👋")}>
+      <Section
+        id="kontakt"
+        tone="muted"
+        title={text(texts, "contact.title", "Pratimo se i tamo 👋")}
+      >
         <ContactLinks />
       </Section>
     </main>

@@ -1,3 +1,4 @@
+import { ContentError } from "@/components/ContentError";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ContactLinks } from "@/components/ContactLinks";
@@ -68,13 +69,7 @@ export const Route = createFileRoute("/paket/$slug")({
       </Button>
     </main>
   ),
-  errorComponent: () => (
-    <main className="mx-auto w-full max-w-2xl px-5 py-16 text-center">
-      <p className="text-[15px] text-muted-foreground">
-        Sadržaj trenutno nije dostupan. Pokušaj ponovo za koji trenutak.
-      </p>
-    </main>
-  ),
+  errorComponent: ContentError,
 });
 
 function BundlePage() {
@@ -124,7 +119,11 @@ function BundlePage() {
                     {product.short_description}
                   </p>
                 ) : null}
-                <Button asChild variant="link" className="mt-1 h-auto p-0 text-[15px] font-semibold">
+                <Button
+                  asChild
+                  variant="link"
+                  className="mt-1 h-auto p-0 text-[15px] font-semibold"
+                >
                   <Link to="/prirucnik/$slug" params={{ slug: product.slug }}>
                     Pogledaj detalje →
                   </Link>
@@ -141,7 +140,11 @@ function BundlePage() {
                     {consultation.short_description}
                   </p>
                 ) : null}
-                <Button asChild variant="link" className="mt-1 h-auto p-0 text-[15px] font-semibold">
+                <Button
+                  asChild
+                  variant="link"
+                  className="mt-1 h-auto p-0 text-[15px] font-semibold"
+                >
                   <Link to="/konsultacije">Pogledaj detalje →</Link>
                 </Button>
               </li>

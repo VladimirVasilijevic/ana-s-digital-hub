@@ -12,8 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BesplatnoRouteImport } from './routes/besplatno'
+import { Route as IskustvaRouteImport } from './routes/iskustva'
 import { Route as KonsultacijeRouteImport } from './routes/konsultacije'
+import { Route as MedijiRouteImport } from './routes/mediji'
+import { Route as PaketiRouteImport } from './routes/paketi'
 import { Route as PolitikaPrivatnostiRouteImport } from './routes/politika-privatnosti'
+import { Route as ProizvodiRouteImport } from './routes/proizvodi'
 import { Route as SaradnjaVrticiRouteImport } from './routes/saradnja-vrtici'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as UsloviKoriscenjaRouteImport } from './routes/uslovi-koriscenja'
@@ -60,14 +65,39 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BesplatnoRoute = BesplatnoRouteImport.update({
+  id: '/besplatno',
+  path: '/besplatno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IskustvaRoute = IskustvaRouteImport.update({
+  id: '/iskustva',
+  path: '/iskustva',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KonsultacijeRoute = KonsultacijeRouteImport.update({
   id: '/konsultacije',
   path: '/konsultacije',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MedijiRoute = MedijiRouteImport.update({
+  id: '/mediji',
+  path: '/mediji',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaketiRoute = PaketiRouteImport.update({
+  id: '/paketi',
+  path: '/paketi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PolitikaPrivatnostiRoute = PolitikaPrivatnostiRouteImport.update({
   id: '/politika-privatnosti',
   path: '/politika-privatnosti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProizvodiRoute = ProizvodiRouteImport.update({
+  id: '/proizvodi',
+  path: '/proizvodi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SaradnjaVrticiRoute = SaradnjaVrticiRouteImport.update({
@@ -251,8 +281,13 @@ const ApiPublicFileSplatRoute = ApiPublicFileSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/besplatno': typeof BesplatnoRoute
+  '/iskustva': typeof IskustvaRoute
   '/konsultacije': typeof KonsultacijeRoute
+  '/mediji': typeof MedijiRoute
+  '/paketi': typeof PaketiRoute
   '/politika-privatnosti': typeof PolitikaPrivatnostiRoute
+  '/proizvodi': typeof ProizvodiRoute
   '/saradnja-vrtici': typeof SaradnjaVrticiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uslovi-koriscenja': typeof UsloviKoriscenjaRoute
@@ -288,8 +323,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/besplatno': typeof BesplatnoRoute
+  '/iskustva': typeof IskustvaRoute
   '/konsultacije': typeof KonsultacijeRoute
+  '/mediji': typeof MedijiRoute
+  '/paketi': typeof PaketiRoute
   '/politika-privatnosti': typeof PolitikaPrivatnostiRoute
+  '/proizvodi': typeof ProizvodiRoute
   '/saradnja-vrtici': typeof SaradnjaVrticiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uslovi-koriscenja': typeof UsloviKoriscenjaRoute
@@ -326,8 +366,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/besplatno': typeof BesplatnoRoute
+  '/iskustva': typeof IskustvaRoute
   '/konsultacije': typeof KonsultacijeRoute
+  '/mediji': typeof MedijiRoute
+  '/paketi': typeof PaketiRoute
   '/politika-privatnosti': typeof PolitikaPrivatnostiRoute
+  '/proizvodi': typeof ProizvodiRoute
   '/saradnja-vrtici': typeof SaradnjaVrticiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uslovi-koriscenja': typeof UsloviKoriscenjaRoute
@@ -365,8 +410,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/besplatno'
+    | '/iskustva'
     | '/konsultacije'
+    | '/mediji'
+    | '/paketi'
     | '/politika-privatnosti'
+    | '/proizvodi'
     | '/saradnja-vrtici'
     | '/sitemap.xml'
     | '/uslovi-koriscenja'
@@ -402,8 +452,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/besplatno'
+    | '/iskustva'
     | '/konsultacije'
+    | '/mediji'
+    | '/paketi'
     | '/politika-privatnosti'
+    | '/proizvodi'
     | '/saradnja-vrtici'
     | '/sitemap.xml'
     | '/uslovi-koriscenja'
@@ -439,8 +494,13 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/besplatno'
+    | '/iskustva'
     | '/konsultacije'
+    | '/mediji'
+    | '/paketi'
     | '/politika-privatnosti'
+    | '/proizvodi'
     | '/saradnja-vrtici'
     | '/sitemap.xml'
     | '/uslovi-koriscenja'
@@ -478,8 +538,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BesplatnoRoute: typeof BesplatnoRoute
+  IskustvaRoute: typeof IskustvaRoute
   KonsultacijeRoute: typeof KonsultacijeRoute
+  MedijiRoute: typeof MedijiRoute
+  PaketiRoute: typeof PaketiRoute
   PolitikaPrivatnostiRoute: typeof PolitikaPrivatnostiRoute
+  ProizvodiRoute: typeof ProizvodiRoute
   SaradnjaVrticiRoute: typeof SaradnjaVrticiRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UsloviKoriscenjaRoute: typeof UsloviKoriscenjaRoute
@@ -512,6 +577,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/besplatno': {
+      id: '/besplatno'
+      path: '/besplatno'
+      fullPath: '/besplatno'
+      preLoaderRoute: typeof BesplatnoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/iskustva': {
+      id: '/iskustva'
+      path: '/iskustva'
+      fullPath: '/iskustva'
+      preLoaderRoute: typeof IskustvaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/konsultacije': {
       id: '/konsultacije'
       path: '/konsultacije'
@@ -519,11 +598,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KonsultacijeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mediji': {
+      id: '/mediji'
+      path: '/mediji'
+      fullPath: '/mediji'
+      preLoaderRoute: typeof MedijiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paketi': {
+      id: '/paketi'
+      path: '/paketi'
+      fullPath: '/paketi'
+      preLoaderRoute: typeof PaketiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/politika-privatnosti': {
       id: '/politika-privatnosti'
       path: '/politika-privatnosti'
       fullPath: '/politika-privatnosti'
       preLoaderRoute: typeof PolitikaPrivatnostiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proizvodi': {
+      id: '/proizvodi'
+      path: '/proizvodi'
+      fullPath: '/proizvodi'
+      preLoaderRoute: typeof ProizvodiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/saradnja-vrtici': {
@@ -816,8 +916,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  BesplatnoRoute: BesplatnoRoute,
+  IskustvaRoute: IskustvaRoute,
   KonsultacijeRoute: KonsultacijeRoute,
+  MedijiRoute: MedijiRoute,
+  PaketiRoute: PaketiRoute,
   PolitikaPrivatnostiRoute: PolitikaPrivatnostiRoute,
+  ProizvodiRoute: ProizvodiRoute,
   SaradnjaVrticiRoute: SaradnjaVrticiRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UsloviKoriscenjaRoute: UsloviKoriscenjaRoute,
