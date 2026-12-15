@@ -37,7 +37,7 @@ export const getGlobalContent = createServerFn({ method: "GET" }).handler(async 
 /** Everything the homepage renders. */
 export const getHomeContent = createServerFn({ method: "GET" }).handler(async () => {
   const supabase = publicClient();
-  const [products, bundles, freeResources, webinar, media, consultation] = await Promise.all([
+  const [products, bundles, freeResources, webinar, media, consultation, testimonials] = await Promise.all([
     supabase.from("products").select("*").eq("is_active", true).order("created_at", { ascending: false }),
     supabase.from("bundles").select("*").eq("is_active", true).order("created_at", { ascending: false }),
     supabase.from("free_resources").select("*").eq("is_active", true).order("created_at", { ascending: false }),
@@ -50,6 +50,12 @@ export const getHomeContent = createServerFn({ method: "GET" }).handler(async ()
       .maybeSingle(),
     supabase.from("media_appearances").select("*").eq("is_active", true).order("created_at", { ascending: false }),
     supabase.rpc("get_public_consultation").maybeSingle(),
+    supabase
+      .from("testimonials")
+      .select("id, quote, author")
+      .eq("is_active", true)
+      .order("position", { ascending: true })
+      .order("created_at", { ascending: false }),
   ]);
 
   return {
@@ -59,6 +65,7 @@ export const getHomeContent = createServerFn({ method: "GET" }).handler(async ()
     webinar: webinar.data ?? null,
     media: media.data ?? [],
     consultation: consultation.data ?? null,
+    testimonials: testimonials.data ?? [],
   };
 });
 

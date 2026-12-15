@@ -29,6 +29,9 @@ import { Route as ApiPublicPrimerPrirucnikaRouteImport } from './routes/api/publ
 import { Route as AuthenticatedAdminBesplatnoIndexRouteImport } from './routes/_authenticated/admin.besplatno.index'
 import { Route as AuthenticatedAdminBesplatnoIdRouteImport } from './routes/_authenticated/admin.besplatno.$id'
 import { Route as AuthenticatedAdminBesplatnoNoviRouteImport } from './routes/_authenticated/admin.besplatno.novi'
+import { Route as AuthenticatedAdminIskustvaIndexRouteImport } from './routes/_authenticated/admin.iskustva.index'
+import { Route as AuthenticatedAdminIskustvaIdRouteImport } from './routes/_authenticated/admin.iskustva.$id'
+import { Route as AuthenticatedAdminIskustvaNoviRouteImport } from './routes/_authenticated/admin.iskustva.novi'
 import { Route as AuthenticatedAdminMedijiIndexRouteImport } from './routes/_authenticated/admin.mediji.index'
 import { Route as AuthenticatedAdminMedijiIdRouteImport } from './routes/_authenticated/admin.mediji.$id'
 import { Route as AuthenticatedAdminMedijiNoviRouteImport } from './routes/_authenticated/admin.mediji.novi'
@@ -149,6 +152,24 @@ const AuthenticatedAdminBesplatnoNoviRoute =
     path: '/besplatno/novi',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminIskustvaIndexRoute =
+  AuthenticatedAdminIskustvaIndexRouteImport.update({
+    id: '/iskustva/',
+    path: '/iskustva/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminIskustvaIdRoute =
+  AuthenticatedAdminIskustvaIdRouteImport.update({
+    id: '/iskustva/$id',
+    path: '/iskustva/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminIskustvaNoviRoute =
+  AuthenticatedAdminIskustvaNoviRouteImport.update({
+    id: '/iskustva/novi',
+    path: '/iskustva/novi',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminMedijiIndexRoute =
   AuthenticatedAdminMedijiIndexRouteImport.update({
     id: '/mediji/',
@@ -246,6 +267,8 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/besplatno/$id': typeof AuthenticatedAdminBesplatnoIdRoute
   '/admin/besplatno/novi': typeof AuthenticatedAdminBesplatnoNoviRoute
+  '/admin/iskustva/$id': typeof AuthenticatedAdminIskustvaIdRoute
+  '/admin/iskustva/novi': typeof AuthenticatedAdminIskustvaNoviRoute
   '/admin/mediji/$id': typeof AuthenticatedAdminMedijiIdRoute
   '/admin/mediji/novi': typeof AuthenticatedAdminMedijiNoviRoute
   '/admin/paketi/$id': typeof AuthenticatedAdminPaketiIdRoute
@@ -256,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/admin/webinari/novi': typeof AuthenticatedAdminWebinariNoviRoute
   '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/admin/besplatno/': typeof AuthenticatedAdminBesplatnoIndexRoute
+  '/admin/iskustva/': typeof AuthenticatedAdminIskustvaIndexRoute
   '/admin/mediji/': typeof AuthenticatedAdminMedijiIndexRoute
   '/admin/paketi/': typeof AuthenticatedAdminPaketiIndexRoute
   '/admin/proizvodi/': typeof AuthenticatedAdminProizvodiIndexRoute
@@ -279,6 +303,8 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/besplatno/$id': typeof AuthenticatedAdminBesplatnoIdRoute
   '/admin/besplatno/novi': typeof AuthenticatedAdminBesplatnoNoviRoute
+  '/admin/iskustva/$id': typeof AuthenticatedAdminIskustvaIdRoute
+  '/admin/iskustva/novi': typeof AuthenticatedAdminIskustvaNoviRoute
   '/admin/mediji/$id': typeof AuthenticatedAdminMedijiIdRoute
   '/admin/mediji/novi': typeof AuthenticatedAdminMedijiNoviRoute
   '/admin/paketi/$id': typeof AuthenticatedAdminPaketiIdRoute
@@ -289,6 +315,7 @@ export interface FileRoutesByTo {
   '/admin/webinari/novi': typeof AuthenticatedAdminWebinariNoviRoute
   '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/admin/besplatno': typeof AuthenticatedAdminBesplatnoIndexRoute
+  '/admin/iskustva': typeof AuthenticatedAdminIskustvaIndexRoute
   '/admin/mediji': typeof AuthenticatedAdminMedijiIndexRoute
   '/admin/paketi': typeof AuthenticatedAdminPaketiIndexRoute
   '/admin/proizvodi': typeof AuthenticatedAdminProizvodiIndexRoute
@@ -315,6 +342,8 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/besplatno/$id': typeof AuthenticatedAdminBesplatnoIdRoute
   '/_authenticated/admin/besplatno/novi': typeof AuthenticatedAdminBesplatnoNoviRoute
+  '/_authenticated/admin/iskustva/$id': typeof AuthenticatedAdminIskustvaIdRoute
+  '/_authenticated/admin/iskustva/novi': typeof AuthenticatedAdminIskustvaNoviRoute
   '/_authenticated/admin/mediji/$id': typeof AuthenticatedAdminMedijiIdRoute
   '/_authenticated/admin/mediji/novi': typeof AuthenticatedAdminMedijiNoviRoute
   '/_authenticated/admin/paketi/$id': typeof AuthenticatedAdminPaketiIdRoute
@@ -325,6 +354,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/webinari/novi': typeof AuthenticatedAdminWebinariNoviRoute
   '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/_authenticated/admin/besplatno/': typeof AuthenticatedAdminBesplatnoIndexRoute
+  '/_authenticated/admin/iskustva/': typeof AuthenticatedAdminIskustvaIndexRoute
   '/_authenticated/admin/mediji/': typeof AuthenticatedAdminMedijiIndexRoute
   '/_authenticated/admin/paketi/': typeof AuthenticatedAdminPaketiIndexRoute
   '/_authenticated/admin/proizvodi/': typeof AuthenticatedAdminProizvodiIndexRoute
@@ -351,6 +381,8 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/admin/besplatno/$id'
     | '/admin/besplatno/novi'
+    | '/admin/iskustva/$id'
+    | '/admin/iskustva/novi'
     | '/admin/mediji/$id'
     | '/admin/mediji/novi'
     | '/admin/paketi/$id'
@@ -361,6 +393,7 @@ export interface FileRouteTypes {
     | '/admin/webinari/novi'
     | '/api/public/file/$'
     | '/admin/besplatno/'
+    | '/admin/iskustva/'
     | '/admin/mediji/'
     | '/admin/paketi/'
     | '/admin/proizvodi/'
@@ -384,6 +417,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin/besplatno/$id'
     | '/admin/besplatno/novi'
+    | '/admin/iskustva/$id'
+    | '/admin/iskustva/novi'
     | '/admin/mediji/$id'
     | '/admin/mediji/novi'
     | '/admin/paketi/$id'
@@ -394,6 +429,7 @@ export interface FileRouteTypes {
     | '/admin/webinari/novi'
     | '/api/public/file/$'
     | '/admin/besplatno'
+    | '/admin/iskustva'
     | '/admin/mediji'
     | '/admin/paketi'
     | '/admin/proizvodi'
@@ -419,6 +455,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/admin/besplatno/$id'
     | '/_authenticated/admin/besplatno/novi'
+    | '/_authenticated/admin/iskustva/$id'
+    | '/_authenticated/admin/iskustva/novi'
     | '/_authenticated/admin/mediji/$id'
     | '/_authenticated/admin/mediji/novi'
     | '/_authenticated/admin/paketi/$id'
@@ -429,6 +467,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/webinari/novi'
     | '/api/public/file/$'
     | '/_authenticated/admin/besplatno/'
+    | '/_authenticated/admin/iskustva/'
     | '/_authenticated/admin/mediji/'
     | '/_authenticated/admin/paketi/'
     | '/_authenticated/admin/proizvodi/'
@@ -592,6 +631,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminBesplatnoNoviRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/iskustva/': {
+      id: '/_authenticated/admin/iskustva/'
+      path: '/iskustva'
+      fullPath: '/admin/iskustva/'
+      preLoaderRoute: typeof AuthenticatedAdminIskustvaIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/iskustva/$id': {
+      id: '/_authenticated/admin/iskustva/$id'
+      path: '/iskustva/$id'
+      fullPath: '/admin/iskustva/$id'
+      preLoaderRoute: typeof AuthenticatedAdminIskustvaIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/iskustva/novi': {
+      id: '/_authenticated/admin/iskustva/novi'
+      path: '/iskustva/novi'
+      fullPath: '/admin/iskustva/novi'
+      preLoaderRoute: typeof AuthenticatedAdminIskustvaNoviRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/mediji/': {
       id: '/_authenticated/admin/mediji/'
       path: '/mediji'
@@ -694,6 +754,8 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminBesplatnoIdRoute: typeof AuthenticatedAdminBesplatnoIdRoute
   AuthenticatedAdminBesplatnoNoviRoute: typeof AuthenticatedAdminBesplatnoNoviRoute
+  AuthenticatedAdminIskustvaIdRoute: typeof AuthenticatedAdminIskustvaIdRoute
+  AuthenticatedAdminIskustvaNoviRoute: typeof AuthenticatedAdminIskustvaNoviRoute
   AuthenticatedAdminMedijiIdRoute: typeof AuthenticatedAdminMedijiIdRoute
   AuthenticatedAdminMedijiNoviRoute: typeof AuthenticatedAdminMedijiNoviRoute
   AuthenticatedAdminPaketiIdRoute: typeof AuthenticatedAdminPaketiIdRoute
@@ -703,6 +765,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminWebinariIdRoute: typeof AuthenticatedAdminWebinariIdRoute
   AuthenticatedAdminWebinariNoviRoute: typeof AuthenticatedAdminWebinariNoviRoute
   AuthenticatedAdminBesplatnoIndexRoute: typeof AuthenticatedAdminBesplatnoIndexRoute
+  AuthenticatedAdminIskustvaIndexRoute: typeof AuthenticatedAdminIskustvaIndexRoute
   AuthenticatedAdminMedijiIndexRoute: typeof AuthenticatedAdminMedijiIndexRoute
   AuthenticatedAdminPaketiIndexRoute: typeof AuthenticatedAdminPaketiIndexRoute
   AuthenticatedAdminProizvodiIndexRoute: typeof AuthenticatedAdminProizvodiIndexRoute
@@ -717,6 +780,8 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminBesplatnoIdRoute: AuthenticatedAdminBesplatnoIdRoute,
   AuthenticatedAdminBesplatnoNoviRoute: AuthenticatedAdminBesplatnoNoviRoute,
+  AuthenticatedAdminIskustvaIdRoute: AuthenticatedAdminIskustvaIdRoute,
+  AuthenticatedAdminIskustvaNoviRoute: AuthenticatedAdminIskustvaNoviRoute,
   AuthenticatedAdminMedijiIdRoute: AuthenticatedAdminMedijiIdRoute,
   AuthenticatedAdminMedijiNoviRoute: AuthenticatedAdminMedijiNoviRoute,
   AuthenticatedAdminPaketiIdRoute: AuthenticatedAdminPaketiIdRoute,
@@ -726,6 +791,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminWebinariIdRoute: AuthenticatedAdminWebinariIdRoute,
   AuthenticatedAdminWebinariNoviRoute: AuthenticatedAdminWebinariNoviRoute,
   AuthenticatedAdminBesplatnoIndexRoute: AuthenticatedAdminBesplatnoIndexRoute,
+  AuthenticatedAdminIskustvaIndexRoute: AuthenticatedAdminIskustvaIndexRoute,
   AuthenticatedAdminMedijiIndexRoute: AuthenticatedAdminMedijiIndexRoute,
   AuthenticatedAdminPaketiIndexRoute: AuthenticatedAdminPaketiIndexRoute,
   AuthenticatedAdminProizvodiIndexRoute: AuthenticatedAdminProizvodiIndexRoute,

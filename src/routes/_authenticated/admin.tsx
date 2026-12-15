@@ -11,6 +11,7 @@ const NAV = [
   { to: "/admin/konsultacije", label: "Konsultacije", exact: false },
   { to: "/admin/besplatno", label: "Besplatni sadržaj", exact: false },
   { to: "/admin/webinari", label: "Webinari", exact: false },
+  { to: "/admin/iskustva", label: "Iskustva", exact: false },
   { to: "/admin/mediji", label: "Gostovanja", exact: false },
   { to: "/admin/podesavanja", label: "Kontakt i uplata", exact: false },
   { to: "/admin/tekstovi", label: "Tekstovi", exact: false },

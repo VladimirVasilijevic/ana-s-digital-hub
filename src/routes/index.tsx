@@ -7,6 +7,7 @@ import { BundleCard } from "@/components/BundleCard";
 import { ResourceCard } from "@/components/ResourceCard";
 import { ContactLinks } from "@/components/ContactLinks";
 import { MediaCard } from "@/components/MediaCard";
+import { TestimonialCard } from "@/components/TestimonialCard";
 
 import { site } from "@/data/site";
 import { getHomeContent } from "@/lib/content.functions";
@@ -17,9 +18,9 @@ export const Route = createFileRoute("/")({
   loader: () => getHomeContent(),
   head: () => ({
     meta: [
-      { title: "Ana Vaspitač praktični saveti za roditelje" },
+      { title: site.title },
       { name: "description", content: site.description },
-      { property: "og:title", content: "Ana Vaspitač praktični saveti za roditelje" },
+      { property: "og:title", content: site.title },
       { property: "og:description", content: site.description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -54,12 +55,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { products, bundles, freeResources, webinar, media, consultation } = Route.useLoaderData();
+  const { products, bundles, freeResources, media, consultation, testimonials } = Route.useLoaderData();
   const { texts, contact } = useGlobalContent();
 
-  const activeWebinar = webinar && webinar.registration_url ? webinar : null;
-  const webinarImage = mediaUrl(webinar?.image_url);
-  const webinarDate = [webinar?.event_date, webinar?.event_time].filter(Boolean).join(" · ");
 
   return (
     <main>
@@ -69,7 +67,7 @@ function Home() {
           <div className="fade-up flex flex-col items-center text-center md:items-start md:text-left">
             <img src={logo} alt="Ručni rad — vaspitačica Ana, logo" width={96} height={96} className="h-16 w-16" />
             <h1 className="mt-4 text-3xl leading-tight sm:text-4xl">
-              {text(texts, "hero.name", "Ana Vaspitač")} praktični saveti za roditelje
+              {text(texts, "hero.title", "Dobro došli u Montessori svet")}
             </h1>
             <p className="mt-3 max-w-md text-[16px] leading-relaxed text-muted-foreground">
               {text(texts, "hero.tagline", site.tagline)}
@@ -95,7 +93,7 @@ function Home() {
                 <a href="#besplatno">{text(texts, "cta.free", "Besplatni sadržaj")}</a>
               </Button>
               <Button asChild variant="quiet" size="touchLg" className="w-full sm:w-auto">
-                <a href="#webinar">{text(texts, "cta.webinar", "Webinar")}</a>
+                <a href="#iskustva">{text(texts, "cta.testimonials", "Iskustva roditelja")}</a>
               </Button>
               <Button asChild variant="quiet" size="touchLg" className="w-full sm:w-auto">
                 <a href="#mediji">{text(texts, "cta.media", "Gde ste me mogli videti?")}</a>
@@ -236,51 +234,23 @@ function Home() {
         </div>
       </Section>
 
-      {/* WEBINAR */}
-      <Section
-        id="webinar"
-        tone="muted"
-        title={text(texts, "webinar.title", "Webinar")}
-        {...(activeWebinar ? { subtitle: activeWebinar.description } : {})}
-      >
-        {activeWebinar ? (
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
-            {webinarImage ? (
-              <img
-                src={webinarImage}
-                alt={`Ilustracija — ${activeWebinar.title}`}
-                loading="lazy"
-                width={1024}
-                height={768}
-                className="aspect-[4/3] w-full object-cover sm:aspect-[16/7]"
-              />
-            ) : null}
-            <div className="p-5">
-              <h3 className="text-lg font-semibold">{activeWebinar.title}</h3>
-              {webinarDate ? <p className="mt-1 text-[15px] text-muted-foreground">{webinarDate}</p> : null}
-              <Button asChild variant="hero" size="touchLg" className="mt-4 w-full sm:w-auto">
-                <a href={activeWebinar.registration_url!} target="_blank" rel="noopener noreferrer">
-                  Prijavi se →
-                </a>
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-border bg-card p-5">
-            <p className="text-[15px] font-medium">Trenutno nema aktivnih webinara.</p>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-              Pratite Anu na Instagramu kako biste saznali kada bude najavljen novi webinar.
-            </p>
-            {contact?.instagram_url ? (
-              <Button asChild variant="soft" size="touch" className="mt-4 w-full sm:w-auto">
-                <a href={contact.instagram_url} target="_blank" rel="noopener noreferrer">
-                  Prati na Instagramu →
-                </a>
-              </Button>
-            ) : null}
-          </div>
-        )}
-      </Section>
+      {/* TESTIMONIALS (replaces the hidden webinar section) */}
+      {testimonials.length > 0 ? (
+        <Section
+          id="iskustva"
+          tone="muted"
+          title={text(texts, "testimonials.title", "Iskustva roditelja")}
+          subtitle={text(texts, "testimonials.subtitle", "Šta kažu roditelji koji koriste materijale.")}
+        >
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <li key={t.id} className="h-full">
+                <TestimonialCard quote={t.quote} author={t.author} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       {/* MEDIA / TRUST */}
       <Section

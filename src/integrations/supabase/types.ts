@@ -384,6 +384,37 @@ export type Database = {
         }
         Relationships: []
       }
+      testimonials: {
+        Row: {
+          author: string
+          created_at: string
+          id: string
+          is_active: boolean
+          position: number
+          quote: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          position?: number
+          quote?: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          position?: number
+          quote?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       webinars: {
         Row: {
           created_at: string

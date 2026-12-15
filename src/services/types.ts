@@ -17,3 +17,5 @@ export type ContactSettings = Tables["contact_settings"]["Row"];
 export type PaymentSettings = Tables["payment_settings"]["Row"];
 
 export type Price = { amount: number; currency: string };
+export type Testimonial = Tables["testimonials"]["Row"];
+export type TestimonialInput = Tables["testimonials"]["Insert"];

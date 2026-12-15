@@ -17,13 +17,14 @@ const groups: Group[] = [
   {
     title: "Hero",
     fields: [
-      { key: "hero.name", label: "Ime / naslov" },
+      { key: "hero.title", label: "Glavni naslov" },
+      { key: "hero.name", label: "Ime (zaglavlje i footer)" },
       { key: "hero.tagline", label: "Podnaslov", multiline: true },
       { key: "cta.bundles", label: "Dugme — Paketi" },
       { key: "cta.products", label: "Dugme — Proizvodi" },
       { key: "cta.consultations", label: "Dugme — Konsultacije" },
       { key: "cta.free", label: "Dugme — Besplatni sadržaj" },
-      { key: "cta.webinar", label: "Dugme — Webinar" },
+      { key: "cta.testimonials", label: "Dugme — Iskustva roditelja" },
       { key: "cta.media", label: "Dugme — Gostovanja" },
     ],
   },
@@ -65,6 +66,13 @@ const groups: Group[] = [
     fields: [
       { key: "free.title", label: "Naslov sekcije" },
       { key: "free.subtitle", label: "Podnaslov", multiline: true },
+    ],
+  },
+  {
+    title: "Iskustva roditelja",
+    fields: [
+      { key: "testimonials.title", label: "Naslov sekcije" },
+      { key: "testimonials.subtitle", label: "Podnaslov", multiline: true },
     ],
   },
   {

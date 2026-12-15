@@ -12,3 +12,7 @@
 - [x] Uskladiti dugme brze navigacije sa položajem sekcije „Saradnja sa vrtićima“.
 - [x] Pojednostaviti prikaz mesečnog paketa i toka saradnje.
 - [x] Premestiti ključnu poruku u „Vrtić dobija“ i dodati kontakt email i telefon.
+## Montessori naslov i Iskustva roditelja
+- [x] Naslov „Dobro došli u Montessori svet” (stranica, tab, Google)
+- [x] Webinar sakriven, sekcija „Iskustva roditelja” na njegovom mestu
+- [x] Admin: Iskustva (dodaj/izmeni/obriši/redosled)
