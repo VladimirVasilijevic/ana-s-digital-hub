@@ -1,2 +1,0 @@
-ALTER TABLE public.free_resources ADD COLUMN position integer NOT NULL DEFAULT 0;
-UPDATE public.free_resources f SET position = s.rn FROM (SELECT id, row_number() OVER (ORDER BY created_at DESC) rn FROM public.free_resources) s WHERE s.id = f.id;
