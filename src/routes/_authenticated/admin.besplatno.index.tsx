@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { AdminPage, Card, EmptyState, RowActions } from "@/components/admin/AdminUI";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { listFreeResources, setFreeResourceActive, deleteFreeResource } from "@/services/freeContent";
+import { listFreeResources, setFreeResourceActive, deleteFreeResource, moveFreeResource } from "@/services/freeContent";
 import { mediaUrl } from "@/lib/media-url";
 
 export const Route = createFileRoute("/_authenticated/admin/besplatno/")({
@@ -23,6 +23,12 @@ function FreeList() {
   const toggle = useMutation({
     mutationFn: ({ id, active }: { id: string; active: boolean }) => setFreeResourceActive(id, active),
     onSuccess: () => { toast.success("Sačuvano ✓"); invalidate(); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const move = useMutation({
+    mutationFn: ({ index, dir }: { index: number; dir: -1 | 1 }) => moveFreeResource(items ?? [], index, dir),
+    onSuccess: invalidate,
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -48,7 +54,7 @@ function FreeList() {
         <EmptyState text="Još nema materijala." />
       ) : (
         <ul className="space-y-3">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <li key={item.id}>
               <Card>
                 <div className="flex gap-4">
@@ -63,6 +69,8 @@ function FreeList() {
                   </div>
                 </div>
                 <RowActions>
+                  <Button variant="quiet" size="sm" className="mt-3" aria-label="Pomeri gore" disabled={index === 0 || move.isPending} onClick={() => move.mutate({ index, dir: -1 })}>↑</Button>
+                  <Button variant="quiet" size="sm" className="mt-3" aria-label="Pomeri dole" disabled={index === items.length - 1 || move.isPending} onClick={() => move.mutate({ index, dir: 1 })}>↓</Button>
                   <div className="mt-3 flex items-center gap-2">
                     <Switch checked={item.is_active} onCheckedChange={(active) => toggle.mutate({ id: item.id, active })} />
                     <span className="text-sm text-muted-foreground">{item.is_active ? "Vidljivo" : "Sakriveno"}</span>

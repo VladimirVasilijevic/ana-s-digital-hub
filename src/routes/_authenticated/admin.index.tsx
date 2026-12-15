@@ -9,12 +9,13 @@ export const Route = createFileRoute("/_authenticated/admin/")({
 });
 
 async function loadSummary() {
-  const [products, bundles, free, webinars, media, user] = await Promise.all([
+  const [products, bundles, free, webinars, media, testimonials, user] = await Promise.all([
     supabase.from("products").select("id, is_active"),
     supabase.from("bundles").select("id, is_active"),
     supabase.from("free_resources").select("id, is_active"),
     supabase.from("webinars").select("id, is_active, title"),
     supabase.from("media_appearances").select("id, is_active"),
+    supabase.from("testimonials").select("id, is_active"),
     supabase.auth.getUser(),
   ]);
 
@@ -29,6 +30,7 @@ async function loadSummary() {
     free: count(free.data),
     webinars: count(webinars.data),
     media: count(media.data),
+    testimonials: count(testimonials.data),
     activeWebinar: webinars.data?.find((w) => w.is_active)?.title ?? null,
     email: user.data.user?.email ?? "",
   };
@@ -43,6 +45,7 @@ function Dashboard() {
     { label: "Besplatni sadržaj", value: data?.free, to: "/admin/besplatno" as const },
     { label: "Webinari", value: data?.webinars, to: "/admin/webinari" as const },
     { label: "Gostovanja", value: data?.media, to: "/admin/mediji" as const },
+    { label: "Iskustva", value: data?.testimonials, to: "/admin/iskustva" as const },
   ];
 
   return (
