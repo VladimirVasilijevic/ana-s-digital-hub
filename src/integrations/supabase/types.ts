@@ -429,6 +429,67 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_public_consultation: {
+        Args: { only_active?: boolean }
+        Returns: {
+          created_at: string
+          detailed_description: string
+          form_url: string
+          how_it_works: string[]
+          id: string
+          includes: string[]
+          is_active: boolean
+          price_amount: number | null
+          price_currency: string
+          short_description: string
+          title: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "consultation"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      get_public_contact_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          facebook_url: string
+          id: string
+          instagram_handle: string
+          instagram_url: string
+          location: string
+          phone: string
+          updated_at: string
+          viber_number: string
+          whatsapp_number: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "contact_settings"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      get_public_payment_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          account: string
+          bank: string
+          id: string
+          note: string
+          recipient: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "payment_settings"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {

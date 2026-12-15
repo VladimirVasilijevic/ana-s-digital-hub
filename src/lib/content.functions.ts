@@ -24,8 +24,8 @@ export const getGlobalContent = createServerFn({ method: "GET" }).handler(async 
   const supabase = publicClient();
   const [site, contact, payment] = await Promise.all([
     supabase.from("site_content").select("key, value"),
-    supabase.from("contact_settings").select("*").limit(1).maybeSingle(),
-    supabase.from("payment_settings").select("*").limit(1).maybeSingle(),
+    supabase.rpc("get_public_contact_settings").maybeSingle(),
+    supabase.rpc("get_public_payment_settings").maybeSingle(),
   ]);
 
   const texts: Record<string, string> = {};
@@ -49,7 +49,7 @@ export const getHomeContent = createServerFn({ method: "GET" }).handler(async ()
       .limit(1)
       .maybeSingle(),
     supabase.from("media_appearances").select("*").eq("is_active", true).order("created_at", { ascending: false }),
-    supabase.from("consultation").select("*").limit(1).maybeSingle(),
+    supabase.rpc("get_public_consultation").maybeSingle(),
   ]);
 
   return {
@@ -99,12 +99,7 @@ export const getBundleBySlug = createServerFn({ method: "GET" })
 
     let consultation = null;
     if (bundle.include_consultation) {
-      const { data } = await supabase
-        .from("consultation")
-        .select("*")
-        .eq("is_active", true)
-        .limit(1)
-        .maybeSingle();
+      const { data } = await supabase.rpc("get_public_consultation", { only_active: true }).maybeSingle();
       consultation = data ?? null;
     }
 
@@ -112,6 +107,6 @@ export const getBundleBySlug = createServerFn({ method: "GET" })
   });
 
 export const getConsultation = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await publicClient().from("consultation").select("*").limit(1).maybeSingle();
+  const { data } = await publicClient().rpc("get_public_consultation").maybeSingle();
   return data ?? null;
 });
