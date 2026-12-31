@@ -1,17 +1,63 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { AdminPage, Card, Field, FileField, TextareaField } from "@/components/admin/AdminUI";
 import { Button } from "@/components/ui/button";
+import { planDefaults } from "@/data/annual-plan";
 import { getSiteTexts, saveSiteTexts, type SiteTexts } from "@/services/siteContent";
 
 export const Route = createFileRoute("/_authenticated/admin/tekstovi")({
   component: TextsPage,
 });
 
-type FieldDef = { key: string; label: string; multiline?: boolean; image?: boolean };
-type Group = { title: string; fields: FieldDef[] };
+type FieldDef = { key: string; label: string; rows?: number; multiline?: boolean; image?: boolean };
+type Group = { title: string; fields: FieldDef[]; collapsible?: boolean };
+
+const planValues: SiteTexts = Object.fromEntries(
+  Object.entries(planDefaults).map(([key, value]) => [`plan.${key}`, value]),
+);
+
+const planFields: FieldDef[] = [
+  { key: "shortcut", label: "Dugme u zaglavlju početne stranice" },
+  { key: "title", label: "Naslov" },
+  { key: "subtitle", label: "Podnaslov" },
+  { key: "intro", label: "Uvod", multiline: true, rows: 5 },
+  { key: "image", label: "Slika", image: true },
+  { key: "alt", label: "Opis slike za čitače ekrana" },
+  { key: "more", label: "Dugme za detalje" },
+  { key: "benefitsTitle", label: "Naslov liste pogodnosti" },
+  { key: "benefits", label: "Pogodnosti (jedna po redu)", multiline: true, rows: 13 },
+  { key: "audienceTitle", label: "Naslov — kome je plan namenjen" },
+  { key: "audience", label: "Kome je plan namenjen", multiline: true },
+  { key: "optionsTitle", label: "Naslov ponude" },
+  ...[1, 2, 3].flatMap((i) => [
+    { key: `option${i}.duration`, label: `Opcija ${i} — trajanje ili vrsta programa` },
+    { key: `option${i}.name`, label: `Opcija ${i} — naziv` },
+    { key: `option${i}.description`, label: `Opcija ${i} — opis`, multiline: true },
+    { key: `option${i}.price`, label: `Opcija ${i} — cena u evrima (samo broj)` },
+  ]),
+  { key: "option3.period", label: "Opcija 3 — period naplate" },
+  { key: "discount", label: "Napomena o popustu", multiline: true },
+  { key: "order", label: "Dugme za poručivanje" },
+  { key: "sampleTitle", label: "Naslov besplatnog uzorka" },
+  { key: "sample", label: "Opis uzorka", multiline: true },
+  { key: "sampleButton", label: "Dugme za pristup uzorku" },
+  { key: "sampleUrl", label: "Link do uzorka (https://…)" },
+  { key: "monthsTitle", label: "Naslov mesečnog pregleda" },
+  ...Array.from({ length: 12 }, (_, index) => index + 1).flatMap((i) => [
+    { key: `month${i}.name`, label: `Mesec ${i} — naziv` },
+    { key: `month${i}.description`, label: `Mesec ${i} — opis`, multiline: true },
+  ]),
+  { key: "purchaseTitle", label: "Naslov uputstva za poručivanje" },
+  { key: "step1", label: "Korak 1 — uplata" },
+  { key: "step2", label: "Korak 2 — potvrda" },
+  { key: "receipt", label: "Uputstvo za čuvanje potvrde", multiline: true },
+  { key: "step3", label: "Korak 3 — slanje potvrde" },
+  { key: "step4", label: "Korak 4 — dostava" },
+  { key: "delivery", label: "Uputstvo za dostavu", multiline: true },
+  { key: "back", label: "Dugme za povratak" },
+];
 
 const groups: Group[] = [
   {
@@ -37,6 +83,11 @@ const groups: Group[] = [
       { key: "about.cta_label", label: "Tekst dugmeta" },
       { key: "about.cta_url", label: "Link dugmeta" },
     ],
+  },
+  {
+    title: "Godišnji plan aktivnosti",
+    collapsible: true,
+    fields: planFields.map((field) => ({ ...field, key: `plan.${field.key}` })),
   },
   {
     title: "Paketi",
@@ -100,27 +151,39 @@ const groups: Group[] = [
 
 function TextsPage() {
   const queryClient = useQueryClient();
-  const [texts, setTexts] = useState<SiteTexts | null>(null);
+  const router = useRouter();
+  const [edits, setEdits] = useState<SiteTexts>({});
   const [saving, setSaving] = useState(false);
 
-  useQuery({
+  const { data: saved, isError } = useQuery({
     queryKey: ["admin", "texts"],
-    queryFn: async () => {
-      const values = await getSiteTexts();
-      setTexts(values);
-      return values;
-    },
+    queryFn: getSiteTexts,
   });
 
-  const set = (key: string, value: string) =>
-    setTexts((current) => (current ? { ...current, [key]: value } : current));
+  const set = (key: string, value: string) => setEdits((current) => ({ ...current, [key]: value }));
 
   async function handleSave() {
-    if (!texts) return;
+    if (!saved || saving) return;
+    for (const [key, value] of Object.entries(edits)) {
+      if (
+        key.startsWith("plan.option") &&
+        key.endsWith(".price") &&
+        (!/^\d+([.,]\d{1,2})?$/.test(value.trim()) || Number(value.replace(",", ".")) <= 0)
+      ) {
+        toast.error("Unesi pozitivnu cenu u evrima bez oznake valute.");
+        return;
+      }
+    }
+    if (edits["plan.sampleUrl"] && !/^https:\/\/[^\s]+$/i.test(edits["plan.sampleUrl"])) {
+      toast.error("Link do uzorka treba da počinje sa https://");
+      return;
+    }
     setSaving(true);
     try {
-      await saveSiteTexts(texts);
+      await saveSiteTexts(edits);
       await queryClient.invalidateQueries({ queryKey: ["admin"] });
+      await router.invalidate();
+      setEdits({});
       toast.success("Sačuvano ✓");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Čuvanje nije uspelo.");
@@ -129,14 +192,21 @@ function TextsPage() {
     }
   }
 
-  if (!texts) return <AdminPage title="Tekstovi">Učitavanje…</AdminPage>;
+  if (!saved) {
+    return (
+      <AdminPage title="Tekstovi">{isError ? "Učitavanje nije uspelo." : "Učitavanje…"}</AdminPage>
+    );
+  }
+  const texts = { ...planValues, ...saved, ...edits };
 
   return (
-    <AdminPage title="Tekstovi" description="Naslovi i opisi na početnoj stranici.">
-      <div className="space-y-5">
-        {groups.map((group) => (
-          <Card key={group.title}>
-            <h2 className="text-lg">{group.title}</h2>
+    <AdminPage
+      title="Tekstovi"
+      description="Sadržaj početne stranice i godišnjeg plana aktivnosti."
+    >
+      <fieldset className="min-w-0 space-y-5" disabled={saving}>
+        {groups.map((group) => {
+          const fields = (
             <div className="mt-4 space-y-4">
               {group.fields.map((field) =>
                 field.image ? (
@@ -151,7 +221,7 @@ function TextsPage() {
                   <TextareaField
                     key={field.key}
                     label={field.label}
-                    rows={3}
+                    rows={field.rows ?? 3}
                     value={texts[field.key] ?? ""}
                     onChange={(v) => set(field.key, v)}
                   />
@@ -165,12 +235,32 @@ function TextsPage() {
                 ),
               )}
             </div>
-          </Card>
-        ))}
-        <Button variant="hero" size="touch" onClick={handleSave} disabled={saving}>
+          );
+          return (
+            <Card key={group.title}>
+              {group.collapsible ? (
+                <details>
+                  <summary className="cursor-pointer text-lg">{group.title}</summary>
+                  {fields}
+                </details>
+              ) : (
+                <>
+                  <h2 className="text-lg">{group.title}</h2>
+                  {fields}
+                </>
+              )}
+            </Card>
+          );
+        })}
+        <Button
+          variant="hero"
+          size="touch"
+          onClick={handleSave}
+          disabled={saving || !Object.keys(edits).length}
+        >
           {saving ? "Čuvanje…" : "Sačuvaj"}
         </Button>
-      </div>
+      </fieldset>
     </AdminPage>
   );
 }

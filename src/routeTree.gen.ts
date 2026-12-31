@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BesplatnoRouteImport } from './routes/besplatno'
+import { Route as GodisnjiPlanAktivnostiRouteImport } from './routes/godisnji-plan-aktivnosti'
 import { Route as IskustvaRouteImport } from './routes/iskustva'
 import { Route as KonsultacijeRouteImport } from './routes/konsultacije'
 import { Route as MedijiRouteImport } from './routes/mediji'
@@ -68,6 +69,11 @@ const AuthRoute = AuthRouteImport.update({
 const BesplatnoRoute = BesplatnoRouteImport.update({
   id: '/besplatno',
   path: '/besplatno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GodisnjiPlanAktivnostiRoute = GodisnjiPlanAktivnostiRouteImport.update({
+  id: '/godisnji-plan-aktivnosti',
+  path: '/godisnji-plan-aktivnosti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IskustvaRoute = IskustvaRouteImport.update({
@@ -282,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/besplatno': typeof BesplatnoRoute
+  '/godisnji-plan-aktivnosti': typeof GodisnjiPlanAktivnostiRoute
   '/iskustva': typeof IskustvaRoute
   '/konsultacije': typeof KonsultacijeRoute
   '/mediji': typeof MedijiRoute
@@ -324,6 +331,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/besplatno': typeof BesplatnoRoute
+  '/godisnji-plan-aktivnosti': typeof GodisnjiPlanAktivnostiRoute
   '/iskustva': typeof IskustvaRoute
   '/konsultacije': typeof KonsultacijeRoute
   '/mediji': typeof MedijiRoute
@@ -367,6 +375,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/besplatno': typeof BesplatnoRoute
+  '/godisnji-plan-aktivnosti': typeof GodisnjiPlanAktivnostiRoute
   '/iskustva': typeof IskustvaRoute
   '/konsultacije': typeof KonsultacijeRoute
   '/mediji': typeof MedijiRoute
@@ -411,6 +420,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/besplatno'
+    | '/godisnji-plan-aktivnosti'
     | '/iskustva'
     | '/konsultacije'
     | '/mediji'
@@ -453,6 +463,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/besplatno'
+    | '/godisnji-plan-aktivnosti'
     | '/iskustva'
     | '/konsultacije'
     | '/mediji'
@@ -495,6 +506,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/besplatno'
+    | '/godisnji-plan-aktivnosti'
     | '/iskustva'
     | '/konsultacije'
     | '/mediji'
@@ -539,6 +551,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   BesplatnoRoute: typeof BesplatnoRoute
+  GodisnjiPlanAktivnostiRoute: typeof GodisnjiPlanAktivnostiRoute
   IskustvaRoute: typeof IskustvaRoute
   KonsultacijeRoute: typeof KonsultacijeRoute
   MedijiRoute: typeof MedijiRoute
@@ -582,6 +595,13 @@ declare module '@tanstack/react-router' {
       path: '/besplatno'
       fullPath: '/besplatno'
       preLoaderRoute: typeof BesplatnoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/godisnji-plan-aktivnosti': {
+      id: '/godisnji-plan-aktivnosti'
+      path: '/godisnji-plan-aktivnosti'
+      fullPath: '/godisnji-plan-aktivnosti'
+      preLoaderRoute: typeof GodisnjiPlanAktivnostiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/iskustva': {
@@ -917,6 +937,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   BesplatnoRoute: BesplatnoRoute,
+  GodisnjiPlanAktivnostiRoute: GodisnjiPlanAktivnostiRoute,
   IskustvaRoute: IskustvaRoute,
   KonsultacijeRoute: KonsultacijeRoute,
   MedijiRoute: MedijiRoute,

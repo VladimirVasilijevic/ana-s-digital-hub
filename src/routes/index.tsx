@@ -11,6 +11,7 @@ import { ContactLinks } from "@/components/ContactLinks";
 import { MediaCard } from "@/components/MediaCard";
 import { TestimonialCard } from "@/components/TestimonialCard";
 
+import { annualPlan } from "@/data/annual-plan";
 import { site } from "@/data/site";
 import { getHomeContent } from "@/lib/content.functions";
 import { text, useGlobalContent } from "@/lib/site-data";
@@ -61,6 +62,7 @@ function Home() {
   const { products, bundles, freeResources, media, consultation, testimonials } =
     Route.useLoaderData();
   const { texts, contact } = useGlobalContent();
+  const plan = annualPlan(texts);
 
   return (
     <main>
@@ -86,6 +88,14 @@ function Home() {
               aria-label="Brza navigacija"
               className="mt-6 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap md:justify-start"
             >
+              <Button
+                asChild
+                variant="hero"
+                size="touchLg"
+                className="w-full whitespace-normal sm:w-auto"
+              >
+                <a href="#godisnji-plan-aktivnosti">{plan.shortcut}</a>
+              </Button>
               <Button asChild variant="hero" size="touchLg" className="w-full sm:w-auto">
                 <a href="#paketi">{text(texts, "cta.bundles", "Paketi")}</a>
               </Button>
@@ -152,6 +162,32 @@ function Home() {
                 </a>
               </Button>
             ) : null}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="godisnji-plan-aktivnosti" title={plan.title} subtitle={plan.subtitle}>
+        <div className="grid items-center gap-5 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-6 md:grid-cols-[1fr_1.2fr] md:gap-8">
+          <img
+            src={plan.image}
+            alt={plan.alt}
+            loading="lazy"
+            width={1344}
+            height={756}
+            className="h-auto w-full rounded-xl"
+          />
+          <div>
+            <p className="whitespace-pre-line text-[15px] leading-relaxed text-muted-foreground">
+              {plan.intro}
+            </p>
+            <Button
+              asChild
+              variant="hero"
+              size="touch"
+              className="mt-4 w-full whitespace-normal sm:w-auto"
+            >
+              <Link to="/godisnji-plan-aktivnosti">{plan.more}</Link>
+            </Button>
           </div>
         </div>
       </Section>

@@ -1,3 +1,4 @@
+import annualCover from "@/assets/godisnji-plan.jpg";
 import productGranice from "@/assets/product-granice.jpg";
 import productIgra from "@/assets/product-igra.jpg";
 import freeGuide from "@/assets/free-guide.jpg";
@@ -6,6 +7,7 @@ import freeWebinar from "@/assets/free-webinar.jpg";
 
 /** Images that already shipped with the site and stay bundled with the app. */
 const bundledAssets: Record<string, string> = {
+  "godisnji-plan": annualCover,
   "product-granice": productGranice,
   "product-igra": productIgra,
   "free-guide": freeGuide,
